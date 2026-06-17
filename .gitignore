@@ -1,0 +1,10 @@
+# System files
+.system_generated/
+.DS_Store
+Thumbs.db
+
+# Environments and dependencies
+node_modules/
+venv/
+.env
+*.log

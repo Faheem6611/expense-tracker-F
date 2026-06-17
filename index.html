@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Ledger - Premium Expense Tracker</title>
+    <meta name="description" content="Manage your personal finances, track spending, set budgets, and visualize category analytics with glassmorphic design.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Blur Decorative Blobs -->
+    <div class="glow-effect glow-1"></div>
+    <div class="glow-effect glow-2"></div>
+
+    <div class="app-container">
+        <!-- Main Application Header -->
+        <header>
+            <div class="brand">
+                <div class="logo-icon">A</div>
+                <h1>Aura Ledger</h1>
+            </div>
+            <div class="theme-switch-wrapper">
+                <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle light/dark theme">
+                    <!-- Sun Icon -->
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Dashboard Summary Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Balance Hero Card -->
+            <section class="card balance-card">
+                <div>
+                    <h2 class="balance-label">Total Balance</h2>
+                    <div id="totalBalanceVal" class="balance-amount">$0.00</div>
+                </div>
+                <div class="balance-stats-row">
+                    <div class="stat-item">
+                        <span>Total Income</span>
+                        <div id="totalIncomeVal" class="stat-val income">$0.00</div>
+                    </div>
+                    <div class="stat-item">
+                        <span>Total Expenses</span>
+                        <div id="totalExpenseVal" class="stat-val expense">$0.00</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Spending Insights Chart Card -->
+            <section class="card analytics-card">
+                <h2 class="card-title">Spending Analytics <span>By Category</span></h2>
+                <div class="chart-wrapper">
+                    <!-- Custom Inline SVG Donut Chart -->
+                    <svg class="chart-svg" width="130" height="130" viewBox="0 0 42 42">
+                        <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--card-border)" stroke-width="3"></circle>
+                        <circle id="chartSegmentFood" cx="21" cy="21" r="15.915" fill="transparent" stroke="#f59e0b" stroke-width="4.5" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
+                        <circle id="chartSegmentShopping" cx="21" cy="21" r="15.915" fill="transparent" stroke="#ec4899" stroke-width="4.5" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
+                        <circle id="chartSegmentEnt" cx="21" cy="21" r="15.915" fill="transparent" stroke="#8b5cf6" stroke-width="4.5" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
+                        <circle id="chartSegmentBills" cx="21" cy="21" r="15.915" fill="transparent" stroke="#3b82f6" stroke-width="4.5" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
+                        <circle id="chartSegmentTransport" cx="21" cy="21" r="15.915" fill="transparent" stroke="#0ea5e9" stroke-width="4.5" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
+                        <circle id="chartSegmentOther" cx="21" cy="21" r="15.915" fill="transparent" stroke="#9ca3af" stroke-width="4.5" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
+                    </svg>
+                    <div class="chart-center-text">
+                        <span id="chartTotalExpenseVal" class="chart-center-val">$0</span>
+                        <span class="chart-center-lbl">Spent</span>
+                    </div>
+                </div>
+                <!-- Chart Legend -->
+                <div class="category-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #f59e0b;"></div>
+                        <span>Food</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ec4899;"></div>
+                        <span>Shopping</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #8b5cf6;"></div>
+                        <span>Entertain</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #3b82f6;"></div>
+                        <span>Bills</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #0ea5e9;"></div>
+                        <span>Transport</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #9ca3af;"></div>
+                        <span>Other</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Monthly Budgets Progress Card -->
+            <section class="card budgets-card">
+                <h2 class="card-title">Budget Health <span>Monthly Goals</span></h2>
+                <div id="budgetBarsList" class="budget-list">
+                    <!-- Dynamic Progress Bars Loaded from JS -->
+                </div>
+            </section>
+
+            <!-- Filters & Add Controls Row -->
+            <div class="transaction-controls">
+                <div class="filter-bar">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search transactions...">
+                    <select id="typeFilter" class="select-dropdown">
+                        <option value="all">All Types</option>
+                        <option value="income">Income Only</option>
+                        <option value="expense">Expenses Only</option>
+                    </select>
+                    <select id="categoryFilter" class="select-dropdown">
+                        <option value="all">All Categories</option>
+                        <option value="food">Food</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="bills">Bills & Utilities</option>
+                        <option value="transport">Transport</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <select id="sortBySelect" class="select-dropdown">
+                        <option value="date-desc">Newest First</option>
+                        <option value="date-asc">Oldest First</option>
+                        <option value="amount-desc">Amount: High-Low</option>
+                        <option value="amount-asc">Amount: Low-High</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 0.75rem;">
+                    <button id="configureBudgetsBtn" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        Budgets
+                    </button>
+                    <button id="addTransactionBtn" class="btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Add Ledger
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ledger History List Card -->
+            <section class="card ledger-card">
+                <div class="ledger-header">
+                    <h2 class="card-title">Transaction Ledger</h2>
+                    <span id="transactionCountLabel" style="font-size: 0.85rem; color: var(--text-secondary);">Showing 0 items</span>
+                </div>
+                <div id="transactionList" class="transaction-list">
+                    <!-- Dynamic Transaction Items Loaded from JS -->
+                </div>
+            </section>
+
+            <!-- Tools & Data card -->
+            <section class="card tools-card">
+                <div class="tool-section">
+                    <h3>Budget Quick Config</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">Setup fast spending caps to track on your dashboard panel dynamically.</p>
+                    <div id="fastBudgetConfig" class="config-budget-list">
+                        <!-- Budget Inputs Rendered Dynamically from JS -->
+                    </div>
+                </div>
+                <div class="tool-section" style="border-top: 1px solid var(--card-border); padding-top: 1.5rem;">
+                    <h3>Data Portability</h3>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                        <button id="exportDataBtn" class="btn btn-secondary" style="flex: 1; justify-content: center; padding: 0.5rem;">Export JSON</button>
+                        <button id="importDataBtn" class="btn btn-secondary" style="flex: 1; justify-content: center; padding: 0.5rem;">Import JSON</button>
+                    </div>
+                    <input type="file" id="importFileInput" style="display: none;" accept=".json">
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Slide Overlay Modal for adding/editing transaction -->
+        <div id="transactionModal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Add Transaction</h2>
+                    <button id="closeModalBtn" class="close-btn">&times;</button>
+                </div>
+                <form id="transactionForm">
+                    <input type="hidden" id="editTxId">
+                    <div class="form-group">
+                        <label>Type</label>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.25rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-primary);">
+                                <input type="radio" name="txType" value="expense" checked style="accent-color: var(--color-danger);"> Expense
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-primary);">
+                                <input type="radio" name="txType" value="income" style="accent-color: var(--color-success);"> Income
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="txAmount">Amount ($)</label>
+                            <input type="number" id="txAmount" class="form-control" placeholder="0.00" step="0.01" required min="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="txDate">Date</label>
+                            <input type="date" id="txDate" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group" id="categoryGroup">
+                        <label for="txCategory">Category</label>
+                        <select id="txCategory" class="form-control">
+                            <option value="food">Food</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="bills">Bills & Utilities</option>
+                            <option value="transport">Transport</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="txDescription">Description</label>
+                        <input type="text" id="txDescription" class="form-control" placeholder="e.g. Weekly grocery shopping" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn">Save Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Slide Overlay Modal for Budget Configuration -->
+        <div id="budgetModal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Configure Category Budgets</h2>
+                    <button id="closeBudgetModalBtn" class="close-btn">&times;</button>
+                </div>
+                <form id="budgetForm">
+                    <div id="modalBudgetInputs" class="config-budget-list" style="max-height: 300px; overflow-y: auto; padding-right: 0.5rem; margin-bottom: 1.5rem;">
+                        <!-- Budget Fields Rendered Dynamically from JS -->
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancelBudgetModalBtn" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn">Save Budgets</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Aura Ledger. Crafted with design details. Powered by Antigravity.</p>
+        </footer>
+    </div>
+
+    <!-- Logic Controller Script -->
+    <script src="app.js"></script>
+</body>
+</html>
